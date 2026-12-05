@@ -1,7 +1,7 @@
 # What Can Your Phone Infer Without Motion or Audio?
 
-**Author:** Yanxi
-**Dataset:** [ExtraSensory](https://extrasensory.ucsd.edu/)
+**Author:** Yanxi \
+**Dataset:** [ExtraSensory](https://extrasensory.ucsd.edu/) \
 **Main question:** Beyond time of day, what do phone state and low frequency readings reveal about computer work, watching TV, and eating?
 
 **Short answer:** Time of day alone recognizes the three activities with about 52% balanced accuracy. Adding phone metadata barely changes the overall score (52.3%), but it changes *which* activity gets recognized: eating gets easier to spot and TV gets harder.
