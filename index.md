@@ -1,7 +1,7 @@
 # What Can Your Phone Infer Without Motion or Audio?
 
-**Author:** Yanxi \
-**Dataset:** [ExtraSensory](https://extrasensory.ucsd.edu/) \
+**Author:** Yanxi  
+**Dataset:** [ExtraSensory](https://extrasensory.ucsd.edu/)  
 **Main question:** Beyond time of day, what do phone state and low frequency readings reveal about computer work, watching TV, and eating?
 
 **Short answer:** Time of day alone recognizes the three activities with about 52% balanced accuracy. Adding phone metadata barely changes the overall score (52.3%), but it changes *which* activity gets recognized: eating gets easier to spot and TV gets harder.
@@ -27,7 +27,7 @@ The relevant columns are:
 
 ## Data Cleaning and Exploratory Data Analysis
 
-**Cleaning.** The cleaned labels distinguish unknown values from explicit negatives. I kept only minutes where all three labels were known and exactly one activity was present. That left **35,405 minutes**. I excluded 225,349 minutes with an unknown label, 113,658 where none of the three activities was present, and 2,934 where more than one was present (1,899 included both eating and watching TV). This makes the classes clean and exclusive, but it also means my results describe eating minutes that were labeled as neither computer work nor watching TV.
+**Cleaning:** The cleaned labels distinguish unknown values from explicit negatives. I kept only minutes where all three labels were known and exactly one activity was present. That left **35,405 minutes**. I excluded 225,349 minutes with an unknown label, 113,658 where none of the three activities was present, and 2,934 where more than one was present (1,899 included both eating and watching TV). This makes the classes clean and exclusive, but it also means my results describe eating minutes that were labeled as neither computer work nor watching TV.
 
 I also made these changes:
 
@@ -76,26 +76,26 @@ Charging separates the activities differently depending on the time of day. In t
 
 Screen brightness was unavailable for every Android minute and available for every iPhone minute, so its missingness is a platform coverage limitation rather than something that varies within people. I treated that as a descriptive result and chose **watch motion** for the permutation tests, because its availability varies within people. It was missing in 30.1% of the retained minutes.
 
-**Missingness that depends on activity.** In the paired comparison of computer work and TV, the null hypothesis was that each participant's two missingness rates are exchangeable. The mean difference for computer work minus TV was **−16.3 percentage points** (*p* = **0.0406**), which is evidence of an association with activity at the 5% level: watch motion was more often missing during TV.
+**Missingness that depends on activity:** In the paired comparison of computer work and TV, the null hypothesis was that each participant's two missingness rates are exchangeable. The mean difference for computer work minus TV was **−16.3 percentage points** (*p* = **0.0406**), which is evidence of an association with activity at the 5% level: watch motion was more often missing during TV.
 
 <iframe src="assets/phone-metadata/watch-missingness.html" width="100%" height="450" frameborder="0" title="Watch missingness permutation test"></iframe>
 
-The histogram shows the absolute mean missingness gap when each participant's two activity rates are randomly swapped. The red line marks the observed gap, which falls in the tail of that distribution. Pooled over all minutes, the pattern points the other way (32.6% missing during work versus 20.1% during TV), which suggests the rates pooled across minutes are driven by participants who contribute many minutes. The paired test counts each person equally.
+The histogram shows the absolute mean missingness gap when each participant's two activity rates are randomly swapped. The pink line marks the observed gap, which falls in the tail of that distribution. Pooled over all minutes, the pattern points the other way (32.6% missing during work versus 20.1% during TV), which suggests the rates pooled across minutes are driven by participants who contribute many minutes. The paired test counts each person equally.
 
 **Missingness that does not appear to depend on platform.** I shuffled platform labels across participants. Android participants averaged 23.0% missing watch motion and iPhone participants 38.1%, a gap of +15.0 points, but this was not statistically distinguishable from chance (*p* = **0.2060**). With only 30 participants, the test has limited power, so this is insufficient evidence of a platform association, not proof of none.
 
-**What this means for the type of missingness.** Because missingness of watch motion differs by activity, which I observe, it is not MCAR. It is consistent with MAR given activity, although I cannot rule out other mechanisms.
+**What this means for the type of missingness:** Because missingness of watch motion differs by activity, which I observe, it is not MCAR. It is consistent with MAR given activity, although I cannot rule out other mechanisms.
 
-I believe the self-reported activity labels is **NMAR**: the activity itself may influence whether a participant stops to report it. For example, someone eating with others may be less inclined to respond than someone watching TV alone. Notification and response logs showing when participants were prompted would help account for their opportunities to report. Independent observations of what participants were doing on a validation sample would show whether unreported activities still differ once opportunities are comparable. If those explained the pattern, the missingness would become MAR.
+I believe the self-reported activity labels are **NMAR**: the activity itself may influence whether a participant stops to report it. For example, someone eating with others may be less inclined to respond than someone watching TV alone. Notification and response logs showing when participants were prompted would help account for their opportunities to report. Independent observations of what participants were doing on a validation sample would show whether unreported activities still differ once opportunities are comparable. If those explained the pattern, the missingness would then become MAR.
 
 ## Hypothesis Testing
 
 **Question:** Does the same person's phone charge at different rates during computer work and TV in the evening? I used a separate two-activity sample for this: minutes labeled as exactly one of computer work or TV, between 6 p.m. and midnight, with a known battery state. I included the 16 participants who had at least 20 such minutes in each activity.
 
-- **Null hypothesis:** For each participant, the evening charging rates for computer work and TV are exchangeable.
-- **Alternative hypothesis:** The average within-person difference in charging rate between computer work and TV is not zero.
+- **Null hypothesis:** For each participant, the evening charging rates for computer work and TV are exchangeable. In plain terms, within a person the charging rate is expected to be the same for the two activities.
+- **Alternative hypothesis:** On average, people charge at different rates during computer work and TV in the evening.
 - **Test statistic:** The average of the within-person differences in charging rates, with TV subtracted from computer work.
-- **Significance level.** 5%.
+- **Significance level:** 5%
 
 **Why this test:** Comparing each person with themselves controls for habits that differ between people, such as who tends to keep their phone plugged in. Giving each person equal weight stops a few heavy contributors from dominating. With only 16 people, I used an exact sign-flip test: under the null each person's difference is equally likely to be positive or negative, so I compared the absolute observed mean difference with the absolute mean differences from all 65,536 sign patterns. This comparison came from my earlier exploration, so I treat it as exploratory.
 
@@ -134,7 +134,7 @@ I tuned two settings: C (0.01, 0.1, or 1.0), to control overfitting given many c
 | Metadata without the clock | 43.2% | 39.7% | 40.2% | 51.3% | 24.4% | 53.9% |
 | Final inputs plus audio | 55.4% | 53.0% | 52.2% | 57.4% | 51.9% | 56.9% |
 
-**Improvement.** On the primary metric, the final model improves on the baseline from 52.0% to 52.3%, a gain of 0.3 percentage points, with macro-F1 moving from 48.5% to 48.6%. That is a small gain. The average across participants moved the other way (−0.45 points, with a descriptive 95% interval of −5.98 to +4.99), and 12 of the 23 participants improved while 11 declined. So I would not claim a reliable improvement for a typical person. The interval reflects variation across participants given the fitted models, not uncertainty from refitting them.
+**Improvement:** On the primary metric, the final model improves on the baseline from 52.0% to 52.3%, a gain of 0.3 percentage points, with macro-F1 moving from 48.5% to 48.6%. That is a small gain. The average across participants moved the other way (−0.45 points, with a descriptive 95% interval of −5.98 to +4.99), and 12 of the 23 participants improved while 11 declined. So I would not claim a reliable improvement for a typical person. The interval reflects variation across participants given the fitted models, not uncertainty from refitting them.
 
 <iframe src="assets/phone-metadata/activity-confusion-comparison.html" width="100%" height="500" frameborder="0" title="How metadata shifts predictions"></iframe>
 
@@ -143,17 +143,25 @@ The clearest change is in *which* mistakes the model makes. Eating recall rose f
 <iframe src="assets/phone-metadata/recall-by-signal-group.html" width="100%" height="450" frameborder="0" title="Recall by signal group"></iframe>
 
 
-Compared with clock and metadata alone, adding audio raised work recall from 50.7% to 57.4% and eating recall from 53.9% to 56.9%.
+Compared with clock and metadata alone, adding audio raised work recall from 50.7% to 57.4% and eating recall from 53.9% to 56.9%, while TV recall changed little (52.3% to 51.9%).
 
 ## Fairness Analysis
 
 I asked whether the final model performs differently for **iPhone** participants and **Android** participants. I compared participant-average balanced accuracy among the people with at least 30 minutes of each activity, using the model's predictions for participants it had not seen. I measured performance per person because platform is the same for every minute a person recorded. Each of the five fitted models contributed predictions only for its own held-out participants.
 
-- **Null hypothesis:** Participant scores are exchangeable across platform labels within each outer fold.
-- **Alternative hypothesis:** The model's mean balanced accuracy differs between iPhone and Android participants.
+- **Null hypothesis:** Participant scores are exchangeable across platform labels within each outer fold. In plain terms, platform labels give no information about which participants score higher within a test fold.
+- **Alternative hypothesis:** The model performs better on average for one platform than for the other.
 - **Test statistic:** The absolute difference in mean participant balanced accuracy between platforms.
-- **Significance level:** 5%.
+- **Significance level:** 5%
 
 I shuffled platform labels among participants **within each outer fold**, so every fitted model keeps its own mix of platforms.
 
 Mean balanced accuracy was **53.6% for 10 iPhone participants** and **47.2% for 13 Android participants**. The 6.4 point gap gave ***p* = 0.4663**, so I did not find sufficient evidence that the model performs differently across platforms. With only 23 participants this test has limited power, so a real difference could be missed. Also, the Android participants received a constant, imputed value for screen brightness because those readings do not exist for them, so the two groups are not seeing exactly the same information.
+
+## Conclusion
+
+Time of day alone achieved 52.0% balanced accuracy when classifying computer work, watching TV, and eating for held-out participants. Adding phone state and low-frequency readings raised that score slightly to 52.3%, while the participant-average score fell. The clearest change was by activity: the final model recognized more eating minutes and fewer TV minutes.
+
+The charging analysis showed why it matters whose recordings count. Charging appeared more common during TV when all evening minutes were pooled, but the pattern reversed when the comparison included only participants with enough recordings of both activities. The paired test provided insufficient evidence of a general evening difference. The platform test was also inconclusive.
+
+Overall, the results show that a model can pick up some information about everyday activities without motion or audio. In this sample, adding phone metadata mattered more for which activities the model recognized than for how well it performed overall.
