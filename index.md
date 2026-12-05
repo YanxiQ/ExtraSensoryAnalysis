@@ -154,14 +154,14 @@ Compared with clock and metadata alone, adding audio raised work recall from 50.
 
 I asked whether the final model performs differently for **iPhone** participants and **Android** participants. I compared participant-average balanced accuracy among the people with at least 30 minutes of each activity, using the model's predictions for participants it had not seen. I measured performance per person because platform is the same for every minute a person recorded. Each of the five fitted models contributed predictions only for its own held-out participants. Android participants lacked recorded brightness and received an imputed constant for this input, so the two platforms had different sensor coverage.
 
-- **Null hypothesis:** Participant scores are exchangeable across platform labels within each outer fold. In plain terms, platform labels give no information about which participants score higher within a test fold.
+- **Null hypothesis:** Platform labels give no information about which participants score higher within a test fold.
 - **Alternative hypothesis:** The model performs better on average for one platform than for the other.
 - **Test statistic:** The absolute difference in mean participant balanced accuracy between platforms.
 - **Significance level:** 5%
 
 I shuffled platform labels among participants **within each outer fold**, so every fitted model keeps its own mix of platforms.
 
-Mean balanced accuracy was **53.6% for 10 iPhone participants** and **47.2% for 13 Android participants**. The 6.4 point gap gave ***p* = 0.4663**, so I did not find sufficient evidence that the model performs differently across platforms. With only 23 participants this test has limited power, so a real difference could be missed.
+Mean balanced accuracy was **53.6% for 10 iPhone participants** and **47.2% for 13 Android participants**. The 6.4 point gap gave ***p* = 0.4663**, so I did not find sufficient evidence that the model performs differently across platforms at a 5% significance level. With only 23 participants this test has limited power, so a real difference could be missed.
 
 ## Conclusion
 
