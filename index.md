@@ -1,6 +1,6 @@
 # What Can Your Phone Infer Without Motion or Audio?
 
-**Author:** Yanxi Qian
+**Author:** Yanxi Qian  
 **Dataset:** [ExtraSensory](https://extrasensory.ucsd.edu/)  
 **Main question:** Beyond time of day, what do phone state and low frequency readings reveal about computer work, watching TV, and eating?
 
