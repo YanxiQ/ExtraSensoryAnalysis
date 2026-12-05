@@ -96,11 +96,12 @@ The histogram shows the absolute mean missingness gap when each participant's tw
 
 **Question:** Does the same person's phone charge at different rates during computer work and TV in the evening? I used a separate two-activity sample for this: minutes labeled as exactly one of computer work or TV, between 6 p.m. and midnight, with a known battery state. I included the 16 participants who had at least 20 such minutes in each activity.
 
-- **Null hypothesis:** For each participant, the evening charging rates for computer work and TV are exchangeable. In plain terms, within a person the charging rate is expected to be the same for the two activities.
-- **Alternative hypothesis:** On average, people charge at different rates during computer work and TV in the evening.
+- **Null hypothesis:** On average, people's charging rate is expected to be the same for computer work and TV in the evening.  
+- **Alternative hypothesis.** On average, people charge at different rates during computer work and TV in the evening.
 - **Test statistic:** The average of the within-person differences in charging rates, with TV subtracted from computer work.
 - **Significance level:** 5%
 
+I used the mean paired difference, an exact two-sided sign-flip permutation test, and a significance level of 0.05. Each person counted equally. The design compares two activities in the same broad time block and supports an association rather than a causal interpretation.  
 **Why this test:** Comparing each person with themselves controls for habits that differ between people, such as who tends to keep their phone plugged in. Giving each person equal weight stops a few heavy contributors from dominating. With only 16 people, I used an exact sign-flip permutation test: swapping the two activity rates within a person reverses their difference. I compared the absolute observed mean difference with the values from all 65,536 sign patterns. Keeping each person's recordings together avoids treating consecutive minutes as exchangeable observations. This comparison came from my earlier exploration, so I treat it as exploratory.
 
 In the two activity evening sample with known charging status, charging was 3.86 percentage points less common during work (24.04%) than TV (27.90%). The earlier table also requires eating to be explicitly absent for work and TV rows, so it uses a narrower sample and gives a different gap. Among the matched participants, the pooled gap flipped to 11.46 points *more* common during work, and giving each person equal weight raised it to **14.33 points**. The exact two-sided test gave ***p* = 0.2396**, so I did not find sufficient evidence of a general evening difference. The flip from the pooled number to the matched one shows how sensitive the comparison is to who contributes the data.
